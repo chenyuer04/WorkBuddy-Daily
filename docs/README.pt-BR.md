@@ -20,7 +20,7 @@
 
 - `workbuddy_daily.py`: tarefas diárias da versão CN, mini-programa, jogos e relatório.
 - `workbuddy_login.py`: login por SMS que gera `phone:AT:RT`.
-- `workbuddy_intl_daily.py`: atividade diária e keepalive da versão internacional.
+- `workbuddy_intl_daily.py`: atividade diária, keepalive e status somente leitura das tarefas de nível da versão internacional.
 - `workbuddy_intl_login.py`: login por autorização de dispositivo.
 - `credits_report.py`: relatório opcional de saldo e validade dos créditos.
 
@@ -64,6 +64,8 @@ python workbuddy_intl_daily.py
 ```
 
 As sessões das versões CN e internacional não são intercambiáveis.
+As tarefas de nível internacionais são somente leitura por padrão; o provider oficial marca `growth` como não suportado, então o script não inventa eventos de conclusão.
+Por padrão, o script apenas lê e verifica essas cinco tarefas. `wechat_linked` deve ser concluído no cliente oficial. `--experimental-intl-tasks` pode tentar `first_chat`, `skill_installed`, `expert_summoned` e `template_used` para captura ou regressão, mas o recebimento do evento não implica liquidação. Use `--no-tasks` para ignorar todas as cinco tarefas.
 
 ## Variáveis principais
 
@@ -73,8 +75,12 @@ As sessões das versões CN e internacional não são intercambiáveis.
 | `WORKBUDDY_INTL_TOKENS` | Credenciais das contas internacionais |
 | `WORKBUDDY_TASKS` | Lista opcional de tarefas permitidas |
 | `WORKBUDDY_SKIP_TASKS` | Lista opcional de tarefas ignoradas |
+| `WORKBUDDY_ACTIVITY_FORCE_CHAT` | Pula o evento sintético e faz um chat real com o modelo grátis para acender o mapa de atividade |
+| `WORKBUDDY_SKIP_CAMPAIGN_APP` | Pula a tarefa "desbloquear App" da Starbucks (gera sessões `Simple greeting test`) |
+| `WORKBUDDY_CAMPAIGN_APP_CLEANUP` | Apaga a sessão do App depois que a tarefa é confirmada (ativo por padrão) |
+| `qinglong_local_login.py` | Login SMS no servidor Qinglong (`send` / `login`), grava `WORKBUDDY_REFRESH_TOKEN` |
 | `WORKBUDDY_STATE_DIR` | Diretório persistente para tokens rotacionados |
-| `PUSHPLUS_TOKEN`, `BARK_URL`, `WXPUSHER_APP_TOKEN`, `WECOM_WEBHOOK`, `DINGTALK_WEBHOOK` | Canais opcionais de notificação |
+| `PUSHPLUS_TOKEN` / `PLUSPLUS_TOKEN`, `BARK_URL`, `WXPUSHER_APP_TOKEN`, `WECOM_WEBHOOK`, `DINGTALK_WEBHOOK` | Canais opcionais de notificação |
 
 ## Segurança
 

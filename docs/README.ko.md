@@ -20,7 +20,7 @@
 
 - `workbuddy_daily.py`: 중국판 일일 작업, 미니프로그램, 게임, 리포트.
 - `workbuddy_login.py`: SMS 로그인 후 `phone:AT:RT` 출력.
-- `workbuddy_intl_daily.py`: 국제판 일일 활동과 연결 유지.
+- `workbuddy_intl_daily.py`: 국제판 일일 활동, 연결 유지, 읽기 전용 레벨 작업 상태.
 - `workbuddy_intl_login.py`: 국제판 기기 인증 로그인.
 - `credits_report.py`: 선택형 크레딧 잔액 및 만료 리포트.
 
@@ -64,6 +64,8 @@ python workbuddy_intl_daily.py
 ```
 
 중국판과 국제판 로그인 상태는 서로 호환되지 않습니다.
+국제판 레벨 작업은 기본적으로 읽기 전용입니다. 공식 provider가 `growth`를 지원하지 않으므로 완료 이벤트를 만들지 않습니다.
+기본적으로 이 5개 작업은 읽기와 상태 확인만 수행합니다. `wechat_linked`는 공식 클라이언트에서 WeChat 연결을 완료해야 합니다. `--experimental-intl-tasks`를 지정한 경우에만 `first_chat`, `skill_installed`, `expert_summoned`, `template_used`를 시도하고 다시 조회하지만, 이벤트 수신이 정산을 의미하지는 않습니다. `--no-tasks`로 5개 작업을 건너뛸 수 있습니다.
 
 ## 주요 환경 변수
 
@@ -73,8 +75,12 @@ python workbuddy_intl_daily.py
 | `WORKBUDDY_INTL_TOKENS` | 국제판 계정 자격 증명 |
 | `WORKBUDDY_TASKS` | 선택 실행 작업 허용 목록 |
 | `WORKBUDDY_SKIP_TASKS` | 건너뛸 작업 차단 목록 |
+| `WORKBUDDY_ACTIVITY_FORCE_CHAT` | 합성 이벤트를 건너뛰고 무료 모델로 실제 대화 1회 실행해 활동 지도 점등 |
+| `WORKBUDDY_SKIP_CAMPAIGN_APP` | 스타벅스 "App 잠금 해제" 작업 건너뛰기 (`Simple greeting test` 세션 생성 방지) |
+| `WORKBUDDY_CAMPAIGN_APP_CLEANUP` | 작업 확정 후 App 세션 삭제 (기본 켜짐) |
+| `qinglong_local_login.py` | 청룡 서버 SMS 로그인 (`send` / `login`), `WORKBUDDY_REFRESH_TOKEN` 회신 |
 | `WORKBUDDY_STATE_DIR` | 회전된 Token의 영구 저장 경로 |
-| `PUSHPLUS_TOKEN`, `BARK_URL`, `WXPUSHER_APP_TOKEN`, `WECOM_WEBHOOK`, `DINGTALK_WEBHOOK` | 선택형 알림 채널 |
+| `PUSHPLUS_TOKEN` / `PLUSPLUS_TOKEN`, `BARK_URL`, `WXPUSHER_APP_TOKEN`, `WECOM_WEBHOOK`, `DINGTALK_WEBHOOK` | 선택형 알림 채널 |
 
 ## 보안
 
